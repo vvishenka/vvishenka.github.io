@@ -1,68 +1,375 @@
+
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>vvishenka.cake ссылки на соцсети</title>
-    <style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>vvishenka.cake — новогодний бокс</title>
+
+  <link rel="stylesheet"
+    href="https://use.fontawesome.com/releases/v6.4.2/css/all.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 30px;
+    }
+
+    body {
+      font-family: 'Roboto', serif;
+      width: 100%;
+      margin: 0;
+      padding: 20px;
+      background-image: url('https://i.imgur.com/fYrGHBR.jpg');
+      background-size: 200px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+
+    .header {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.5);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+    }
+
+    .header a {
+      color: black;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .header a:hover {
+      background-color: rgba(255,255,255,0.7);
+      transform: translateY(-2px);
+    }
+
+    /* Общие блоки */
+
+    .section {
+      padding: 30px;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.5);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      margin-bottom: 25px;
+      border-bottom: solid 1px white;
+      scroll-margin-top: 20px;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.9);
+      margin: 25px 0;
+    }
+
+    /* Новогодний бокс */
+
+    .box-item {
+      padding: 20px;
+      border-radius: 15px;
+      background-color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .box-item h3 {
+      font-size: 23px;
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    /* Placeholder изображения */
+
+    .box-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      background-color: rgba(255,255,255,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #777;
+      overflow: hidden;
+    }
+
+    .box-image i {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .box-image span {
+      font-size: 15px;
+    }
+
+    /* Цена */
+
+    .price {
+      text-align: center;
+      padding: 18px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .price-label {
+      display: block;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .price-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .price-value small {
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    /* Состав */
+
+    .composition-title {
+      font-size: 19px;
+      margin: 0 0 15px;
+    }
+
+    .composition {
+      padding-left: 22px;
+      margin: 0;
+    }
+
+    .composition li {
+      font-size: 15px;
+      line-height: 1.55;
+      padding-left: 4px;
+      margin-bottom: 9px;
+    }
+
+    .composition li::marker {
+      color: #8d6655;
+    }
+
+    /* Контакты */
+
+    .social a {
+      font-size: 18px;
+      color: black;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      display: block;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      background-color: rgba(255,255,255,0.5);
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 480px) {
       body {
-        font-family: 'Roboto', serif;
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        background-image: url('https://i.imgur.com/fYrGHBR.jpg');
-        background-size: 200px;
+        padding: 12px;
       }
-      .social-up {
-        container: flex;
-        display: flex;
-        justify-content: center;
-        height: 100vh;
+
+      .section {
+        padding: 20px;
       }
-      .social {
-        padding: 30px;
-        border-radius: 20px;
-        background-color: rgba(255,255,255,0.3);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        position: relative;
-        overflow: hidden;
-        border-bottom: solid 1px white;
-        margin: auto;
+
+      .box-item {
+        padding: 15px;
       }
-      .social a{
-        font-size: 20px;
-        color: black;
-        padding: 10px;
-        margin: 10px;
-        border-radius: 6px;
-        display: block;
-        text-decoration: none;
-        font-weight: 500;
+
+      .header {
+        gap: 10px;
       }
-      .social h2 {
-        margin-bottom: 30px;
+
+      .header a {
+        font-size: 15px;
+        padding: 10px 14px;
       }
-    </style>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.2/css/all.css"
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap" rel="stylesheet"> 
-    </head>
-  <body>
-    <div class="social-up">
-      <div class="social">
-        <h2>
-          Заказать вкуснейшие десерты можно по ссылкам ниже
-        </h2>
-        <a target="blank" href="http://t.me/darya_turaeva"><i class="fa-brands fa-telegram"></i> Оформить заказ в Telegram</a>
-        <a target ="blank" href="https://instagram.com/vvishenka.cake"><i class="fa-brands fa-instagram"></i> Оформить заказ в Instagram</a>
-        <a target ="blank" href ="https://vk.com/vvishenka.cake"><i class="fa-brands fa-vk"></i> Оформить заказ в VK</a>
-        <a target="blank" href="http://wa.me/79033451190"><i class="fa-brands fa-whatsapp"></i> Оформить заказ в WhatsApp</a>
-        <a href="tel:+79033451190"><i class="fa-solid fa-phone"></i> Позвонить мне</a>
-        <a href="sms:+79033451190"><i class="fa-regular fa-message"></i> Написать мне(iMessage)</a>
+
+      .section h2 {
+        font-size: 21px;
+      }
+
+      .box-item h3 {
+        font-size: 21px;
+      }
+
+      .price-value {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ШАПКА -->
+
+    <nav class="header">
+      <a href="#boxes">
+        <i class="fa-solid fa-gift"></i>
+        Новогодний бокс
+      </a>
+
+      <a href="#contacts">
+        <i class="fa-solid fa-address-book"></i>
+        Контакты
+      </a>
+    </nav>
+
+
+    <!-- НОВОГОДНИЙ БОКС -->
+
+    <section class="section" id="boxes">
+
+      <h2>
+        <i class="fa-solid fa-gift"></i>
+        Новогодний бокс
+      </h2>
+
+      <div class="box-item">
+
+        <h3>🎄 Премиум набор</h3>
+
+        <!-- МЕСТО ДЛЯ ФОТОГРАФИИ -->
+
+        <div class="box-image">
+          <img
+              src="https://i.imgur.com/2XmsN0w.jpeg"
+              alt="Фотография"
+              class="box-image"
+              style="object-fit: cover;"
+          />
+        </div>
+
+        <!-- ЦЕНА -->
+
+        <div class="price">
+          <span class="price-label">Стоимость набора</span>
+          <span class="price-value">
+            3 500 <small>₽</small>
+          </span>
+        </div>
+
+        <!-- СОСТАВ -->
+
+        <h4 class="composition-title">
+          В состав набора входит:
+        </h4>
+
+        <ul class="composition">
+          <li>Баночка соленой карамели ~ 100 г.</li>
+          <li>Баночка чая «Глинтвейн» ~ 30 г.</li>
+          <li>Печенье с шоколадом, фундуком и солью ~ 2 шт.</li>
+          <li>Бискотти с миндалем и клюквой ~ 2 шт.</li>
+          <li>Печенье лимонное ~ 2 шт.</li>
+          <li>Печенье шоколадное «Амаретти» ~ 2 шт.</li>
+          <li>Печенье «Турбинки с корицей и фундуком» ~ 2 шт.</li>
+          <li>Печенье с шоколадом «Ёлка» ~ 4 шт.</li>
+          <li>Печенье песочное «Шахматное» ~ 5 шт.</li>
+          <li>Печенье со специями «Спекулос» ~ 2 шт.</li>
+          <li>Шоколадка молочная с темным изюмом и миндалем ~ 100 г.</li>
+          <li>Шоколадка темная с фундуком ~ 100 г.</li>
+          <li>Медальон из белого шоколада «Символ года» ~ 30 г.</li>
+          <li>Нуга с фундуком, миндалем и фисташкой ~ 2 шт.</li>
+        </ul>
+
       </div>
-    </div>
-  </body>
+
+    </section>
+
+
+    <!-- КОНТАКТЫ -->
+
+    <section class="section social" id="contacts">
+
+      <h2>Контакты</h2>
+
+      <p style="text-align:center; font-size:17px;">
+        Заказать вкуснейшие десерты можно по ссылкам ниже
+      </p>
+
+      <div class="divider"></div>
+
+      <a target="_blank" rel="noopener noreferrer"
+        href="http://t.me/darya_turaeva">
+        <i class="fa-brands fa-telegram"></i>
+        Оформить заказ в Telegram
+      </a>
+
+      <a target="_blank" rel="noopener noreferrer"
+        href="https://instagram.com/vvishenka.cake">
+        <i class="fa-brands fa-instagram"></i>
+        Оформить заказ в Instagram
+      </a>
+
+      <a target="_blank" rel="noopener noreferrer"
+        href="https://vk.com/vvishenka.cake">
+        <i class="fa-brands fa-vk"></i>
+        Оформить заказ в VK
+      </a>
+
+      <a href="tel:+79033451190">
+        <i class="fa-solid fa-phone"></i>
+        Позвонить мне
+      </a>
+
+      <a href="sms:+79033451190">
+        <i class="fa-regular fa-message"></i>
+        Написать мне (iMessage)
+      </a>
+
+    </section>
+
+  </div>
+
+</body>
 </html>
+
